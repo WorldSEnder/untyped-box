@@ -1,1 +1,1 @@
-pub use allocator_api2::alloc::{AllocError, Allocator, Global};
+pub use alloc::alloc::{AllocError, Allocator, Global};

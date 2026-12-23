@@ -43,7 +43,8 @@ unsafe fn grow(
     old_layout: Layout,
     new_layout: Layout,
 ) -> Result<(NonNull<u8>, Layout), AllocError> {
-    let ptr = alloc.grow(ptr, old_layout, new_layout)?;
+    // SAFETY: from caller
+    let ptr = unsafe { alloc.grow(ptr, old_layout, new_layout)? };
     Ok(match_allocated_size(ptr, new_layout))
 }
 unsafe fn grow_zeroed(
@@ -52,7 +53,8 @@ unsafe fn grow_zeroed(
     old_layout: Layout,
     new_layout: Layout,
 ) -> Result<(NonNull<u8>, Layout), AllocError> {
-    let ptr = alloc.grow_zeroed(ptr, old_layout, new_layout)?;
+    // SAFETY: from caller
+    let ptr = unsafe { alloc.grow_zeroed(ptr, old_layout, new_layout)? };
     Ok(match_allocated_size(ptr, new_layout))
 }
 unsafe fn shrink(
@@ -61,7 +63,8 @@ unsafe fn shrink(
     old_layout: Layout,
     new_layout: Layout,
 ) -> Result<(NonNull<u8>, Layout), AllocError> {
-    let ptr = alloc.shrink(ptr, old_layout, new_layout)?;
+    // SAFETY: from caller
+    let ptr = unsafe { alloc.shrink(ptr, old_layout, new_layout)? };
     Ok(match_allocated_size(ptr, new_layout))
 }
 
@@ -126,7 +129,8 @@ impl Allocation {
     ///
     /// [*currently-allocated*]: Allocator#currently-allocated-memory
     pub unsafe fn from_parts(ptr: NonNull<u8>, layout: Layout) -> Self {
-        Self::from_parts_in(ptr, layout, Global)
+        // SAFETY: from caller
+        unsafe { Self::from_parts_in(ptr, layout, Global) }
     }
 }
 /// Common methods

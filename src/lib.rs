@@ -1,8 +1,5 @@
 #![doc = include_str!("../README.md")]
-//! ## Available features
-//! - `nightly-std-conversions`: Requires nightly and enables additional conversions for `Box` and `Vec` types in std.
 #![no_std]
-#![cfg_attr(feature = "nightly-std-conversions", feature(allocator_api))]
 #![warn(missing_docs)]
 
 extern crate alloc;
