@@ -1,6 +1,10 @@
-use core::{alloc::Layout, any::type_name, mem::MaybeUninit, ptr::NonNull};
-
-use crate::alloc_shim::{AllocError, Allocator, Global};
+use alloc::alloc::Global;
+use core::{
+    alloc::{AllocError, Allocator, Layout},
+    any::type_name,
+    mem::MaybeUninit,
+    ptr::NonNull,
+};
 
 /// An allocation is management representation of some allocated memory.
 ///

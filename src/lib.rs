@@ -4,8 +4,6 @@
 
 extern crate alloc;
 
-mod alloc_shim;
-
 mod r#impl;
 pub use r#impl::Allocation;
 mod std_conversions;

@@ -1,8 +1,12 @@
-use core::{alloc::Layout, mem::MaybeUninit, ptr::NonNull};
+use core::{
+    alloc::{Allocator, Layout},
+    mem::MaybeUninit,
+    ptr::NonNull,
+};
 
 use alloc::{boxed::Box, vec::Vec};
 
-use crate::{Allocation, alloc_shim::Allocator};
+use crate::Allocation;
 
 /// Error when converting an [Allocation] to a [Box].
 #[derive(Debug, Clone)]
